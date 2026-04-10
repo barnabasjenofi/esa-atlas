@@ -1,0 +1,98 @@
+:root {
+    --bg-color: #f2f2f7; /* Apple gray bg */
+    --text-main: #1c1c1e;
+    --text-muted: #8e8e93;
+    --glass-bg: rgba(255, 255, 255, 0.75);
+    --glass-border: rgba(255, 255, 255, 0.4);
+    --glass-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+    --accent: #007aff; /* Apple Blue */
+    --border-radius: 20px;
+    --font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-main);
+    font-family: var(--font-family);
+    -webkit-font-smoothing: antialiased;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Background gradient for slightly dynamic look */
+.app-background {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -1;
+    background: radial-gradient(circle at top left, #e0eafc, #cfdef3);
+    opacity: 0.5;
+}
+
+/* Glass Navbar */
+.glass-navbar {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 1rem 3rem; margin: 1rem 2rem;
+    background: var(--glass-bg);
+    backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+    border: 1px solid white;
+    border-radius: 100px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+    position: sticky; top: 1rem; z-index: 1000;
+}
+.logo { display: flex; align-items: center; gap: 0.5rem; font-size: 1.2rem; letter-spacing: -0.5px; }
+.logo svg { width: 24px; height: 24px; color: var(--accent); }
+.title-bold { font-weight: 700; color: #000; }
+.status-pill {
+    background: rgba(0, 122, 255, 0.1); color: var(--accent);
+    padding: 0.4rem 1rem; border-radius: 20px; font-size: 0.85rem; font-weight: 500;
+}
+
+/* Main Dashboard */
+.dashboard {
+    display: grid; grid-template-columns: 1fr; gap: 2rem;
+    padding: 1rem 2rem 3rem 2rem; max-width: 1400px; margin: 0 auto; width: 100%;
+}
+@media (min-width: 1024px) {
+    .dashboard { grid-template-columns: 1fr 1fr; }
+}
+
+/* Glass Cards */
+.glass-card {
+    background: var(--glass-bg);
+    backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+    border: 1px solid white;
+    border-radius: var(--border-radius);
+    box-shadow: var(--glass-shadow);
+    display: flex; flex-direction: column;
+    overflow: hidden;
+}
+.panel-header { padding: 1.5rem 2rem; border-bottom: 1px solid rgba(0,0,0,0.05); }
+.panel-header h2 { font-size: 1.4rem; font-weight: 600; letter-spacing: -0.5px; margin-bottom: 0.2rem;}
+.panel-header p { font-size: 0.9rem; color: var(--text-muted); }
+
+/* Map Config */
+.map-container { width: 100%; height: 500px; z-index: 1; }
+
+/* Table Config */
+.table-scroll-area { overflow-y: auto; max-height: 500px; }
+table { width: 100%; border-collapse: collapse; text-align: left; }
+th { 
+    position: sticky; top: 0; background: rgba(255, 255, 255, 0.95);
+    padding: 1rem 1.5rem; font-size: 0.8rem; text-transform: uppercase;
+    color: var(--text-muted); font-weight: 600; letter-spacing: 0.5px;
+    border-bottom: 1px solid rgba(0,0,0,0.05); z-index: 10;
+}
+td { padding: 1rem 1.5rem; border-bottom: 1px solid rgba(0,0,0,0.03); font-size: 0.95rem; }
+tbody tr { transition: background-color 0.2s; cursor: pointer; }
+tbody tr:hover { background-color: rgba(0, 122, 255, 0.05); }
+.hq-name { font-weight: 600; color: #000; }
+.country-badge {
+    display: inline-block; padding: 0.2rem 0.6rem;
+    background: #e5e5ea; border-radius: 6px; font-size: 0.8rem; font-weight: 500;
+}
+.coords-text { font-family: monospace; color: var(--text-muted); font-size: 0.85rem;}
+
+/* Map pin styling override */
+.leaflet-popup-content-wrapper { border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); }
+.leaflet-popup-content b { font-family: var(--font-family); }

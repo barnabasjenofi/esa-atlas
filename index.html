@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ESA Atlas | European Space Network</title>
+    <!-- Inter Font for Apple-like typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-background"></div>
+    
+    <div class="glass-navbar">
+        <div class="logo">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"></circle><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path><path d="M2 12h20"></path>
+            </svg>
+            <span class="title-bold">ESA</span> Atlas
+        </div>
+        <div class="nav-controls">
+            <span class="status-pill">22 Member States</span>
+        </div>
+    </div>
+
+    <main class="dashboard">
+        <!-- Interactive Map Panel -->
+        <section class="panel map-panel glass-card">
+            <div class="panel-header">
+                <h2>Network Overview</h2>
+                <p>Interactive map of participating space agencies.</p>
+            </div>
+            <div id="map" class="map-container"></div>
+        </section>
+
+        <!-- Data Table Panel -->
+        <section class="panel table-panel glass-card">
+            <div class="panel-header">
+                <h2>Agency Database</h2>
+                <p>Detailed directory of national space headquarters.</p>
+            </div>
+            <div class="table-scroll-area">
+                <table id="agency-table">
+                    <thead>
+                        <tr>
+                            <th>Agency Name</th>
+                            <th>Country</th>
+                            <th>Location (City)</th>
+                            <th>Coordinates</th>
+                        </tr>
+                    </thead>
+                    <tbody id="table-body">
+                        <!-- Populated via Javascript -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <!-- Leaflet JS -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+    <script src="script.js"></script>
+</body>
+</html>
